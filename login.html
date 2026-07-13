@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentorMind | AI Student Mentorship Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-hero" aria-label="MentorMind introduction">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M8 11h8"/><path d="M8 15h8"/><path d="M12 4v15"/></svg>
+        </span>
+        MentorMind
+      </div>
+
+      <div class="hero-copy">
+        <h1>AI powered student mentorship platform</h1>
+        <p>One workspace for mentor matching, goals, sessions, AI guidance, and student progress tracking.</p>
+      </div>
+
+      <div class="hero-metrics">
+        <div>
+          <strong>96%</strong>
+          <span>mentor match accuracy</span>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <span>AI study coach</span>
+        </div>
+        <div>
+          <strong>4.8</strong>
+          <span>student satisfaction</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <form id="loginForm" class="auth-card">
+        <p class="eyebrow">Student Login</p>
+        <h2>Create your mentorship dashboard</h2>
+        <p class="muted">Enter demo details to launch the application. Your data is saved in this browser.</p>
+
+        <label class="field">
+          <span>Full name</span>
+          <input id="studentName" type="text" placeholder="Example: Ananya Sharma" required />
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input id="studentEmail" type="email" placeholder="student@example.com" required />
+        </label>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Interest</span>
+            <select id="studentInterest">
+              <option>Computer Science</option>
+              <option>Data Science</option>
+              <option>Business</option>
+              <option>Design</option>
+              <option>Medicine</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Level</span>
+            <select id="studentLevel">
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          Launch Application
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <section id="appScreen" class="app-screen" aria-label="MentorMind application">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11"/><path d="M8 11h8"/><path d="M8 15h8"/><path d="M12 4v15"/></svg>
+        </span>
+        MentorMind
+      </div>
+
+      <nav class="nav" aria-label="Application navigation">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 12 12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="mentors" type="button">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mentors
+        </button>
+        <button class="nav-item" data-view="coach" type="button">
+          <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+          AI Coach
+        </button>
+        <button class="nav-item" data-view="goals" type="button">
+          <svg viewBox="0 0 24 24"><path d="M9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Goals
+        </button>
+        <button class="nav-item" data-view="sessions" type="button">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          Sessions
+        </button>
+      </nav>
+
+      <div class="profile-card">
+        <div id="profileAvatar" class="avatar">ST</div>
+        <div>
+          <strong id="profileName">Student</strong>
+          <span id="profileTrack">Computer Science</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Student Mentorship Application</p>
+          <h2 id="pageTitle">Overview</h2>
+          <p id="pageSubtitle" class="muted">Track progress, manage goals, and get AI guidance.</p>
+        </div>
+        <div class="top-actions">
+          <button id="exportBtn" class="btn btn-secondary" type="button">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export Plan
+          </button>
+          <button id="logoutBtn" class="btn btn-secondary" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <section id="overviewView" class="view active">
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>AI readiness</span>
+            <strong id="readinessMetric">84%</strong>
+            <small>Based on goals and mentor activity</small>
+          </article>
+          <article class="metric-card">
+            <span>Active goals</span>
+            <strong id="goalsMetric">0</strong>
+            <small>Open learning tasks</small>
+          </article>
+          <article class="metric-card">
+            <span>Next session</span>
+            <strong id="sessionMetric">Today</strong>
+            <small>Mentor check-in status</small>
+          </article>
+          <article class="metric-card">
+            <span>Study streak</span>
+            <strong>12 days</strong>
+            <small>Consistent learning activity</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Recommended mentors</h3>
+                <p class="muted">Top matches for your interests.</p>
+              </div>
+              <button class="btn btn-secondary compact" data-view-jump="mentors" type="button">View All</button>
+            </div>
+            <div id="overviewMentors" class="mentor-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Today action plan</h3>
+                <p class="muted">Tasks suggested by your AI coach.</p>
+              </div>
+              <button class="btn btn-secondary compact" data-view-jump="goals" type="button">Manage</button>
+            </div>
+            <div id="overviewGoals" class="goal-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="mentorsView" class="view">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Mentor marketplace</h3>
+              <p class="muted">Filter by skill and request a session.</p>
+            </div>
+            <label class="search-field">
+              <span class="sr-only">Search mentors</span>
+              <input id="mentorSearch" type="search" placeholder="Search mentors or skills" />
+            </label>
+          </div>
+          <div id="mentorGrid" class="mentor-grid"></div>
+        </div>
+      </section>
+
+      <section id="coachView" class="view">
+        <div class="coach-layout">
+          <section class="panel chat-panel">
+            <div class="section-head">
+              <div>
+                <h3>AI study coach</h3>
+                <p class="muted">Ask for planning, career advice, project ideas, or interview prep.</p>
+              </div>
+            </div>
+            <div id="messages" class="messages"></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" placeholder="Ask your AI mentor..." autocomplete="off" />
+              <button class="btn btn-primary compact" type="submit">
+                <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Send
+              </button>
+            </form>
+          </section>
+
+          <aside class="panel prompt-panel">
+            <h3>Quick prompts</h3>
+            <button class="prompt" type="button">Make a 7-day study plan</button>
+            <button class="prompt" type="button">Suggest an AI project idea</button>
+            <button class="prompt" type="button">Prepare me for internships</button>
+            <button class="prompt" type="button">Explain how to improve my resume</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="goalsView" class="view">
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Learning goals</h3>
+                <p class="muted">Mark progress as you complete tasks.</p>
+              </div>
+            </div>
+            <div id="goalList" class="goal-list"></div>
+          </section>
+
+          <section class="panel">
+            <h3>Add new goal</h3>
+            <form id="goalForm" class="stacked-form">
+              <label class="field">
+                <span>Goal title</span>
+                <input id="goalTitle" type="text" placeholder="Example: Complete ML project" required />
+              </label>
+              <label class="field">
+                <span>Priority</span>
+                <select id="goalPriority">
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Due date</span>
+                <input id="goalDue" type="date" required />
+              </label>
+              <button class="btn btn-primary" type="submit">Add Goal</button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="sessionsView" class="view">
+        <div class="panel">
+          <div class="section-head">
+            <div>
+              <h3>Mentor sessions</h3>
+              <p class="muted">Upcoming and requested sessions.</p>
+            </div>
+          </div>
+          <div id="sessionList" class="session-list"></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
